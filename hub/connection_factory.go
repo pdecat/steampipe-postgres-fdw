@@ -102,7 +102,7 @@ func (f *connectionFactory) createConnectionPlugin(pluginFQN string, connectionN
 		}
 	}
 
-	log.Printf("[TRACE] Worker PID %d: createConnectionPlugin plugin %s, connection %s, config: %s", os.Getpid(), utils.PluginFQNToSchemaName(pluginFQN), connectionName, connection.Config)
+	log.Printf("[TRACE] Worker PID %d: createConnectionPlugin plugin %s, connection %s", os.Getpid(), utils.PluginFQNToSchemaName(pluginFQN), connectionName)
 
 	// get plugin manager
 	pluginManager, err := pluginmanager.GetPluginManager()

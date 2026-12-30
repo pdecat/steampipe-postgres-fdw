@@ -50,7 +50,7 @@ func newLocalHub() (*HubLocal, error) {
 }
 
 func (l *HubLocal) SetConnectionConfig(connectionName, configString string) error {
-	log.Printf("[INFO] Worker PID %d: HubLocal SetConnectionConfig: connection: %s, config: %s", os.Getpid(), connectionName, configString)
+	log.Printf("[INFO] Worker PID %d: HubLocal SetConnectionConfig: connection: %s", os.Getpid(), connectionName)
 
 	l.connections[connectionName] =
 		&proto.ConnectionConfig{
@@ -68,7 +68,7 @@ func (l *HubLocal) SetConnectionConfig(connectionName, configString string) erro
 }
 
 func (l *HubLocal) UpdateConnectionConfig(connectionName, configString string) error {
-	log.Printf("[INFO] Worker PID %d: HubLocal UpdateConnectionConfig: connection: %s, config: %s", os.Getpid(), connectionName, configString)
+	log.Printf("[INFO] Worker PID %d: HubLocal UpdateConnectionConfig: connection: %s", os.Getpid(), connectionName)
 
 	// if the connection already exists and the config is the same, do nothing
 	// this situation could arise when a session is restarted, the server options are loaded again, and
